@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count $n\\times6$ rectangular arrays with colours $0,1,2$",
+      "id": "array-count",
+      "lean_fragment": "(Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds are $(i,j)$–$(i,j+1)$ when $j+1<6$ and $(i,j)$–$(i+1,j)$ when $i+1<n$. Each bond is counted once and the strip has free boundaries.",
+      "id": "free-adjacency",
+      "lean_fragment": "/-- The five bonds within a row. -/\ndef hardinA229604Horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\n/-- Between successive rows, bonds join corresponding columns. -/\ndef hardinA229604Vertical : Finset (Fin 6 × Fin 6) :=\n  (Finset.univ : Finset (Fin 6)).diag",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly two horizontal or vertical adjacent pairs of equal colour",
+      "id": "exactly-two-defects",
+      "lean_fragment": "hardinA229604Defects hardinA229604Horizontal hardinA229604Vertical\n      (List.ofFn fun i j => f (i, j)) = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization means that for every cell of colour $c$, each colour $b<c$ occurs in a cell of smaller row-major rank $6i+j$. A colour may be absent.",
+      "id": "canonical-order",
+      "lean_fragment": "def hardinA229604Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Hardin’s empirical recurrence for every integer $n\\ge24$.",
+      "id": "universal-height",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardinA229604Count (t + 24) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)&= 90a(n-1) - 3573a(n-2) + 83214a(n-3) \\\\\n&\\quad - 1278486a(n-4) + 13836015a(n-5) - 110021385a(n-6) \\\\\n&\\quad + 661896144a(n-7) - 3076398702a(n-8) + 11214272853a(n-9) \\\\\n&\\quad - 32398609896a(n-10) + 74677395474a(n-11) \\\\\n&\\quad - 137758028106a(n-12) + 203308881255a(n-13) \\\\\n&\\quad - 239066083215a(n-14) + 222060410955a(n-15) \\\\\n&\\quad - 160604595216a(n-16) + 88409012652a(n-17) \\\\\n&\\quad - 35729023024a(n-18) + 9979813584a(n-19) \\\\\n&\\quad - 1718948736a(n-20) + 137388096a(n-21).\n\\end{aligned}\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardinA229604Count (t + 24) : ℤ) =\n    90 * (hardinA229604Count (t + 23) : ℤ)\n    - 3573 * (hardinA229604Count (t + 22) : ℤ)\n    + 83214 * (hardinA229604Count (t + 21) : ℤ)\n    - 1278486 * (hardinA229604Count (t + 20) : ℤ)\n    + 13836015 * (hardinA229604Count (t + 19) : ℤ)\n    - 110021385 * (hardinA229604Count (t + 18) : ℤ)\n    + 661896144 * (hardinA229604Count (t + 17) : ℤ)\n    - 3076398702 * (hardinA229604Count (t + 16) : ℤ)\n    + 11214272853 * (hardinA229604Count (t + 15) : ℤ)\n    - 32398609896 * (hardinA229604Count (t + 14) : ℤ)\n    + 74677395474 * (hardinA229604Count (t + 13) : ℤ)\n    - 137758028106 * (hardinA229604Count (t + 12) : ℤ)\n    + 203308881255 * (hardinA229604Count (t + 11) : ℤ)\n    - 239066083215 * (hardinA229604Count (t + 10) : ℤ)\n    + 222060410955 * (hardinA229604Count (t + 9) : ℤ)\n    - 160604595216 * (hardinA229604Count (t + 8) : ℤ)\n    + 88409012652 * (hardinA229604Count (t + 7) : ℤ)\n    - 35729023024 * (hardinA229604Count (t + 6) : ℤ)\n    + 9979813584 * (hardinA229604Count (t + 5) : ℤ)\n    - 1718948736 * (hardinA229604Count (t + 4) : ℤ)\n    + 137388096 * (hardinA229604Count (t + 3) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7bc71a99eb0a0db946a55304a197f16a339bed5a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for the complete 21-lag signed integer recurrence at every height at least 24 for the literal row-major canonical array count. Its fixed TrureTuring proof covers the first height and every subsequent height.",
+      "credit": "R. H. Hardin is the author of OEIS A229604, dated September 26, 2013 in the AUTHOR field. The independent fixed Lean resolution is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Exact enumeration of finite three-state antiferromagnetic Potts strips with free boundaries and exactly two monochromatic bonds leads to the empirical recurrence in OEIS A229604.",
+      "statement": "For each positive integer $n$, let $a(n)$ count $n\\times6$ rectangular arrays with colours $0,1,2$, exactly two horizontal or vertical adjacent pairs of equal colour, and first appearances forming an initial segment of the list $0,1,2$ when the array is read from top to bottom, left to right within each row. Prove Hardin’s empirical recurrence for every integer $n\\ge24$.\n\n$$\n\\begin{aligned}\na(n)&= 90a(n-1) - 3573a(n-2) + 83214a(n-3) \\\\\n&\\quad - 1278486a(n-4) + 13836015a(n-5) - 110021385a(n-6) \\\\\n&\\quad + 661896144a(n-7) - 3076398702a(n-8) + 11214272853a(n-9) \\\\\n&\\quad - 32398609896a(n-10) + 74677395474a(n-11) \\\\\n&\\quad - 137758028106a(n-12) + 203308881255a(n-13) \\\\\n&\\quad - 239066083215a(n-14) + 222060410955a(n-15) \\\\\n&\\quad - 160604595216a(n-16) + 88409012652a(n-17) \\\\\n&\\quad - 35729023024a(n-18) + 9979813584a(n-19) \\\\\n&\\quad - 1718948736a(n-20) + 137388096a(n-21).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A229604 recurrence for six-column three-colourings with two defects"
+    },
+    "zh": {
+      "contribution": "本命题要求从行优先规范数组的字面计数出发，证明每个高度至少为 24 时所列完整 21 项滞后整数递推式。固定 TrureTuring 声明覆盖首个高度与所有后续高度。",
+      "credit": "OEIS A229604 的 AUTHOR 栏署名 R. H. Hardin，日期为 2013 年 9 月 26 日。形式化解答归功于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的声明。",
+      "motivation": "有限自由边界的三态反铁磁 Potts 条带中，恰有两条同色边的规范构型计数产生 OEIS A229604 的经验递推式。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $n\\times6$ 矩形染色数组数。每个格子的颜色为 $0,1,2$ 之一，恰有两对水平或垂直相邻格子同色。按从上到下逐行、每行从左到右读数组时，各颜色首次出现的顺序是列表 $0,1,2$ 的一个初段。证明 Hardin 给出的经验递推式对每个整数 $n\\ge24$ 成立。\n\n$$\n\\begin{aligned}\na(n)&= 90a(n-1) - 3573a(n-2) + 83214a(n-3) \\\\\n&\\quad - 1278486a(n-4) + 13836015a(n-5) - 110021385a(n-6) \\\\\n&\\quad + 661896144a(n-7) - 3076398702a(n-8) + 11214272853a(n-9) \\\\\n&\\quad - 32398609896a(n-10) + 74677395474a(n-11) \\\\\n&\\quad - 137758028106a(n-12) + 203308881255a(n-13) \\\\\n&\\quad - 239066083215a(n-14) + 222060410955a(n-15) \\\\\n&\\quad - 160604595216a(n-16) + 88409012652a(n-17) \\\\\n&\\quad - 35729023024a(n-18) + 9979813584a(n-19) \\\\\n&\\quad - 1718948736a(n-20) + 137388096a(n-21).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229604 递推猜想：六列条带上恰有两处缺陷的三染色"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123501-FBC8-hardin-a229604-six-column-two-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first admissible height is 24 at t=0 and the lowest lagged height is 3. Horizontal bonds stop at column five and vertical bonds stop at the last row. Missing colours are permitted.",
+    "correspondence": {
+      "conclusion": "For all natural t the equality of integer counts at height t+24 and its preceding 21 heights uses the exact 21 signed coefficients of the original empirical recurrence.",
+      "correspondence": "The six anchored clauses explain the count, adjacency, defect budget, normalization, universal range and all signed recurrence terms. The decoded bilingual formulas and fixed theorem share the same signs, offsets and definitions.",
+      "definitions": "The target counts Fin n × Fin 6 → Fin 3 arrays, with five horizontal bonds per row, six corresponding-column bonds between successive rows, exact defect total two, and the first-occurrence Canonical predicate in rank 6i+j.",
+      "hypotheses": "The source uses positive heights for the count and n≥24 for the claim, fixes width six, allows colours 0,1,2, and requires exactly two equal-colour bonds under free boundary and row-major normalization.",
+      "reviewer": "site-review-SEZgCApJtSDhj7CTDfQyrZ5-2MBIvfwTRIY3l1ARtNE",
+      "scope": "The source is Hardin’s A229604 empirical assertion. The result fixes width six and defect budget two. Minimality, other widths, other budgets and infinite-volume results have separate archival coordinates.",
+      "source_statement": "OEIS A229604 NAME at HTML line 131, OFFSET at lines 181–184 and FORMULA at line 241 specify the literal array count and empirical 21-lag recurrence for n > 23."
+    },
+    "dependencies": "The target imports Mathlib and defines its own literal count, so the proposition is independent of the upstream result. The proposed proof imports the fixed TrureTuring module and bridges its count to the target; server elaboration and topic CI check the bridge.",
+    "domains": "n is a positive integer height; the encoded count accepts natural indices, with recurrence indices t+24 through t+3. Cells are Fin n × Fin 6 and colours are Fin 3. Counts are natural and the recurrence is over ℤ.",
+    "nonvacuity": "The OEIS example at height three gives a canonical two-defect array. Its proper final row can be extended by cyclic colour shifts of that row without adding defects, giving legal arrays at higher heights. Every nonnegative t indexes a definite finite count.",
+    "preparer": "site-publication-7bc71a99eb0a0db946a55304a197f16a339bed5a",
+    "reviewer": "site-review-SEZgCApJtSDhj7CTDfQyrZ5-2MBIvfwTRIY3l1ARtNE",
+    "source_sha256": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025",
+    "target_digest": "5e1146cdcf90088e4b1f002edc45ff592527771efc8f2eab7886cd58b8f73cf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229604, FORMULA, the line beginning “Empirical” and ending “for n > 23.” The entry name and OFFSET specify the array count starting at n = 1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited for OEIS A229604. The TrureTuring team proved the empirical recurrence from the literal array count, including the first claimed height 24, in the cited fixed Lean declaration.",
+    "revision": "7bc71a99eb0a0db946a55304a197f16a339bed5a",
+    "sha256": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025"
+  },
+  "source_digest": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025",
+  "sources": {
+    "README.md": {
+      "sha256": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229604Row (q k : ℕ) := Fin k → Fin q\n\ndef hardinA229604BondDefects {q k : ℕ} (edges : Finset (Fin k × Fin k))\n    (r s : HardinA229604Row q k) : ℕ :=\n  (edges.filter fun e => r e.1 = s e.2).card\n\ndef hardinA229604TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229604Row q k → List (HardinA229604Row q k) → ℕ\n  | _, [] => 0\n  | r, s :: rows =>\n    hardinA229604BondDefects V r s + hardinA229604BondDefects H s s +\n      hardinA229604TailDefects H V s rows\n\ndef hardinA229604Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229604Row q k) → ℕ\n  | [] => 0\n  | r :: rows => hardinA229604BondDefects H r r + hardinA229604TailDefects H V r rows\n\n/-- The five bonds within a row. -/\ndef hardinA229604Horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\n\n/-- Between successive rows, bonds join corresponding columns. -/\ndef hardinA229604Vertical : Finset (Fin 6 × Fin 6) :=\n  (Finset.univ : Finset (Fin 6)).diag\n\n/-- Each smaller colour has already appeared in the cell order. -/\ndef hardinA229604Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- Literal count of normalized arrays in row-major order. -/\ndef hardinA229604Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun f : Fin n × Fin 6 → Fin 3 =>\n    @hardinA229604Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f) :=\n    fun _ => by unfold hardinA229604Canonical; infer_instance\n  (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    hardinA229604Defects hardinA229604Horizontal hardinA229604Vertical\n      (List.ofFn fun i j => f (i, j)) = 2 ∧\n    (@hardinA229604Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card\n\n/-- The recurrence for every strip height of at least 24. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardinA229604Count (t + 24) : ℤ) =\n    90 * (hardinA229604Count (t + 23) : ℤ)\n    - 3573 * (hardinA229604Count (t + 22) : ℤ)\n    + 83214 * (hardinA229604Count (t + 21) : ℤ)\n    - 1278486 * (hardinA229604Count (t + 20) : ℤ)\n    + 13836015 * (hardinA229604Count (t + 19) : ℤ)\n    - 110021385 * (hardinA229604Count (t + 18) : ℤ)\n    + 661896144 * (hardinA229604Count (t + 17) : ℤ)\n    - 3076398702 * (hardinA229604Count (t + 16) : ℤ)\n    + 11214272853 * (hardinA229604Count (t + 15) : ℤ)\n    - 32398609896 * (hardinA229604Count (t + 14) : ℤ)\n    + 74677395474 * (hardinA229604Count (t + 13) : ℤ)\n    - 137758028106 * (hardinA229604Count (t + 12) : ℤ)\n    + 203308881255 * (hardinA229604Count (t + 11) : ℤ)\n    - 239066083215 * (hardinA229604Count (t + 10) : ℤ)\n    + 222060410955 * (hardinA229604Count (t + 9) : ℤ)\n    - 160604595216 * (hardinA229604Count (t + 8) : ℤ)\n    + 88409012652 * (hardinA229604Count (t + 7) : ℤ)\n    - 35729023024 * (hardinA229604Count (t + 6) : ℤ)\n    + 9979813584 * (hardinA229604Count (t + 5) : ℤ)\n    - 1718948736 * (hardinA229604Count (t + 4) : ℤ)\n    + 137388096 * (hardinA229604Count (t + 3) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "5e1146cdcf90088e4b1f002edc45ff592527771efc8f2eab7886cd58b8f73cf5"
+  },
+  "target_id": "proposition"
+}

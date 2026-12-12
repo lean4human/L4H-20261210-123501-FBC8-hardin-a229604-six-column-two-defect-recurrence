@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS offset is one. The Lean count also defines height zero, but all recurrence arguments have height at least three.",
+      "clause": "array-count",
+      "conclusion": "Finset.univ.filter followed by card gives the cardinality of actual arrays satisfying the conditions, as required by a(n).",
+      "definitions": "Fin n × Fin 6 indexes precisely n rows and six columns; Fin 3 supplies the three available colours 0, 1, 2.",
+      "dependencies": "The row type is Fin k → Fin q and List.ofFn converts the indexed array to its successive rows for defect counting.",
+      "hypotheses": "The count filters the full function space by the exact defect and first-occurrence conditions in the following clauses.",
+      "nonvacuity": "The OEIS EXAMPLE gives concrete height-three arrays, and its first displayed example is a member of this finite count.",
+      "quantifiers": "The count is indexed by the height n, with every array function over its finite cell set included in the enumeration.",
+      "scope_and_credit": "OEIS A229604 NAME at HTML line 131 supplies the dimensions and colours. The count concerns fixed width six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are five horizontal edges even at height one, and zero between-row edges at height one. No out-of-range successor is used at the last column or row.",
+      "clause": "free-adjacency",
+      "conclusion": "The resulting set of bonds is exactly the free rectangular square lattice of the source, with each horizontal and vertical bond counted once.",
+      "definitions": "Fin 5 enumerates j=0 through 4; castSucc and succ give columns j and j+1. The diagonal Finset pairs each column with itself across consecutive rows.",
+      "dependencies": "hardinA229604Defects counts the first row, then hardinA229604TailDefects adds each vertical transition and the next row exactly once.",
+      "hypotheses": "Both endpoints must belong to the array; List.ofFn orders the rows, and the tail recursion only pairs consecutive rows in that list.",
+      "nonvacuity": "At height three the source examples have 15 horizontal and 12 vertical bonds, so the two-defect test acts on an actual nonempty edge set.",
+      "quantifiers": "For every row the five in-range column successors are considered, and for every pair of successive rows all six columns are considered.",
+      "scope_and_credit": "The OEIS NAME specifies horizontal and vertical connections. The fixed problem archive lines 31–39 explicitly identifies the free-edge interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty row list contributes zero; a singleton list contributes its horizontal defects. All recurrence heights are positive and include all required bonds.",
+      "clause": "exactly-two-defects",
+      "conclusion": "An array contributes precisely when its total across both allowed types of adjacency is two and the independent normalization holds.",
+      "definitions": "hardinA229604BondDefects filters the bond Finset by equality of endpoint colours, so its card is the number of monochromatic bonds.",
+      "dependencies": "The local BondDefects, TailDefects and Defects definitions implement the same exact-budget predicate described in the fixed archive lines 43–49.",
+      "hypotheses": "The row recursion sums the first-row horizontal count and all subsequent vertical and horizontal counts. The final predicate demands exactly two.",
+      "nonvacuity": "The first height-three example has precisely two equal adjacent pairs in its second row and no equal vertical bonds. Its last row is proper.",
+      "quantifiers": "Each function from the finite cell set to Fin 3 is tested for equality of the total defect count with the natural number two.",
+      "scope_and_credit": "The source explicitly says exactly two mistakes. This clause fixes the defect budget and does not assert a theorem about any other budget.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In any nonempty array the first cell must have value zero, since a positive value would require a strictly earlier smaller-colour occurrence.",
+      "clause": "canonical-order",
+      "conclusion": "The admissible first appearances form an initial segment of 0,1,2, giving exactly the normalized arrays in the OEIS NAME and archive.",
+      "definitions": "The target instantiates the cell order with the linear order lifted along finProdFinEquiv, which enumerates row-major ranks 6i+j.",
+      "dependencies": "The lifted order in hardinA229604Count and the decidable predicate both invoke the very same Canonical condition on the actual finite array.",
+      "hypotheses": "The predicate requires an earlier occurrence of every smaller colour whenever a colour appears. There is no assumption of surjectivity onto Fin 3.",
+      "nonvacuity": "The first height-three source example has first row 0,1,2,0,1,2, so it satisfies the normalization and uses three colours.",
+      "quantifiers": "For each cell i and each colour b less than its value, an earlier cell j with value b must exist. This is the source first-occurrence rule.",
+      "scope_and_credit": "The first-occurrence order is explicit in OEIS NAME and expanded in archive line 48. Missing colours are allowed by the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the assertion is the recurrence at height 24 with lags 23 down to 3, all within the OEIS positive indexing range.",
+      "clause": "universal-height",
+      "conclusion": "The universal statement proves the recurrence at every admissible height, with no upper bound or finite-testing restriction.",
+      "definitions": "The variable t is a nonnegative shift of the strip height rather than the height itself, and the counted function has natural index.",
+      "dependencies": "The target uses the literal count for each index. The fixed upstream result has the same shift t+24, and archive lines 157–166 document the separate initial case.",
+      "hypotheses": "The source uses n > 23, equivalent to n≥24 for integer n. Lean encodes exactly that admissible range through addition.",
+      "nonvacuity": "The unrestricted natural parameter includes t=0 and all successors. The recurrence therefore has a concrete first case and infinitely many instances.",
+      "quantifiers": "Every natural t occurs in the target, so n=t+24 ranges over each integer n≥24, including the least permitted height.",
+      "scope_and_credit": "OEIS FORMULA is expressly empirical. The complete claim is registered as the original conjecture, with TrureTuring credited for the fixed proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the smallest index is 3, so no negative or truncated subtraction on natural indices occurs. All arithmetic operations in the equality are integral.",
+      "clause": "signed-recurrence",
+      "conclusion": "The 21 coefficients and their signs match exactly in the OEIS formula, frozen display, both decoded translations, Target, and fixed theorem result.",
+      "definitions": "The lag-k input is hardinA229604Count (t + (24-k)); the natural counts are coerced to ℤ before multiplication and subtraction.",
+      "dependencies": "The count is the literal filtered cardinality. Fixed result lines 101–102 use the same scalar recurrence in ℤ, with identical lag offsets.",
+      "hypotheses": "The recurrence uses the exact normalized two-defect count defined above. No initial-value agreement or auxiliary generating-function hypothesis is imposed.",
+      "nonvacuity": "The recurrence is an unconditional equality of defined finite counts. The source provides examples and seed terms, and the universal domain has all nonnegative shifts.",
+      "quantifiers": "For each natural shift t all twenty-one right-hand terms belong to the single equality for the left count at height t+24.",
+      "scope_and_credit": "The source claims validity of its displayed 21-lag recurrence. The minimal possible order and the full characteristic polynomial are separate archival questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76b94fc96caa692cc0aa9e6b975a9bae75b6cfde54e1d27eb4e0026445143996",
+  "repository": "lean4human/L4H-20261210-123501-FBC8-hardin-a229604-six-column-two-defect-recurrence",
+  "reviewer_operation": "site-review-SEZgCApJtSDhj7CTDfQyrZ5-2MBIvfwTRIY3l1ARtNE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The saved OEIS NAME, OFFSET and complete FORMULA supply all mathematical content of the original empirical recurrence. The six anchored clauses cover the literal array domain, all permitted adjacency types and free boundaries, exactly two monochromatic bonds, first-occurrence normalization, every admissible height and the complete signed integer identity. Substitution n=t+24 includes the first allowed height and makes every lag an in-range positive index. The source examples and archival statement echo corroborate the definition, and all 21 lag-coefficient pairs agree with the frozen Lean target and the fixed upstream theorem. The archive lists recurrence minimality and generalizations as separate directions, so the present registration faithfully covers the entire A229604 recurrence.",
+  "source_digest": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025",
+  "target_id": "proposition"
+}

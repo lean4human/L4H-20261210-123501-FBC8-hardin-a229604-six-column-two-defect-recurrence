@@ -24,6 +24,30 @@
           "value": "给定高度 3 到 23 的 21 个计数，该递推即可确定其后的所有计数。它们对应有限三态反铁磁 Potts 条带中恰有两条同色边的构型，整体重命名颜色的构型视为相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible height is 24 at t=0 and the lowest lagged height is 3. Horizontal bonds stop at column five and vertical bonds stop at the last row. Missing colours are permitted.",
+        "correspondence": {
+          "conclusion": "For all natural t the equality of integer counts at height t+24 and its preceding 21 heights uses the exact 21 signed coefficients of the original empirical recurrence.",
+          "correspondence": "The six anchored clauses explain the count, adjacency, defect budget, normalization, universal range and all signed recurrence terms. The decoded bilingual formulas and fixed theorem share the same signs, offsets and definitions.",
+          "definitions": "The target counts Fin n × Fin 6 → Fin 3 arrays, with five horizontal bonds per row, six corresponding-column bonds between successive rows, exact defect total two, and the first-occurrence Canonical predicate in rank 6i+j.",
+          "hypotheses": "The source uses positive heights for the count and n≥24 for the claim, fixes width six, allows colours 0,1,2, and requires exactly two equal-colour bonds under free boundary and row-major normalization.",
+          "reviewer": "site-review-SEZgCApJtSDhj7CTDfQyrZ5-2MBIvfwTRIY3l1ARtNE",
+          "scope": "The source is Hardin’s A229604 empirical assertion. The result fixes width six and defect budget two. Minimality, other widths, other budgets and infinite-volume results have separate archival coordinates.",
+          "source_statement": "OEIS A229604 NAME at HTML line 131, OFFSET at lines 181–184 and FORMULA at line 241 specify the literal array count and empirical 21-lag recurrence for n > 23."
+        },
+        "dependencies": "The target imports Mathlib and defines its own literal count, so the proposition is independent of the upstream result. The proposed proof imports the fixed TrureTuring module and bridges its count to the target; server elaboration and topic CI check the bridge.",
+        "domains": "n is a positive integer height; the encoded count accepts natural indices, with recurrence indices t+24 through t+3. Cells are Fin n × Fin 6 and colours are Fin 3. Counts are natural and the recurrence is over ℤ.",
+        "evidence": {
+          "audit_sha256": "dfed2a71870ceeac23bdd92e33225988972e0763e6c559114fe669865752c6a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76b94fc96caa692cc0aa9e6b975a9bae75b6cfde54e1d27eb4e0026445143996"
+        },
+        "nonvacuity": "The OEIS example at height three gives a canonical two-defect array. Its proper final row can be extended by cyclic colour shifts of that row without adding defects, giving legal arrays at higher heights. Every nonnegative t indexes a definite finite count.",
+        "preparer": "site-publication-7bc71a99eb0a0db946a55304a197f16a339bed5a",
+        "reviewer": "site-review-SEZgCApJtSDhj7CTDfQyrZ5-2MBIvfwTRIY3l1ARtNE",
+        "source_sha256": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025",
+        "target_digest": "5e1146cdcf90088e4b1f002edc45ff592527771efc8f2eab7886cd58b8f73cf5"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "7bc71a99eb0a0db946a55304a197f16a339bed5a",
         "sha256": "7ade53b7c391aa12a52ced14312a666852648550c38dc8d6c07a514c79338025"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e1146cdcf90088e4b1f002edc45ff592527771efc8f2eab7886cd58b8f73cf5"
     }
   }
